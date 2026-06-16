@@ -1,1 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shuyuan Yang · PPE Portfolio</title>
 
+    <!-- Google Fonts via @import -->
+    <style>
+        /* ----- CSS Variables (design tokens) ----- */
+        :root {
+            --color-primary: #0F172A;
+            --color-body: #475569;
+            --color-gold: #D4AF37;
+            --color-gold-light: #E8D08A;
+            --color-bg: #F8FAFC;
+            --color-white: #FFFFFF;
+            --color-border: #E2E8F0;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+
+            --max-width: 1200px;
+            --section-padding: 80px 0;
+            --nav-height: 68px;
+        }
+
+        /* ----- Reset & Base ----- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-body);
+            background: var(--color-bg);
+            line-height: 1.7;
+            padding-top: var(--nav-height);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* ----- Container ----- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- Typography ----- */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+        }
+        h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            margin-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-gold);
+            padding-bottom: 4px;
+        }
+
+        /* ----- Navigation (sticky) ----- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: box-shadow 0.25s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 2px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -0.01em;
+        }
+        .nav-logo span {
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: var(--color-body);
+            transition: color 0.2s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--color-gold);
+            transition: width 0.25s ease;
+        }
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile nav toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transition: 0.25s ease;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ----- Hero ----- */
+        .hero {
+            min-height: calc(100vh - var(--nav-height));
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+        .hero-content .greeting {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--color-gold);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.25rem;
+        }
+        .hero-content h1 {
+            margin-bottom: 0.3rem;
+            line-height: 1.1;
+        }
+        .hero-content .tagline {
+            font-size: clamp(1rem, 1.6vw, 1.3rem);
+            color: var(--color-body);
+            margin: 0.75rem 0 2rem;
+            max-width: 600px;
+            font-weight: 350;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.4rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: var(--color-gold);
+            color: var(--color-white);
+            letter-spacing: 0.01em;
+        }
+        .btn:hover {
+            background: #b8942e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.30);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--color-primary);
+            border: 1.5px solid var(--color-primary);
+        }
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+        }
+
+        /* ----- Sections ----- */
+        section {
+            padding: var(--section-padding);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+        .section-title h2 {
+            margin-bottom: 0;
+        }
+        .section-title .accent-line {
+            flex: 0 0 48px;
+            height: 3px;
+            background: var(--color-gold);
+            border-radius: 4px;
+        }
+
+        /* ----- About ----- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .about-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e9edf2, #d5dbe3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            flex-shrink: 0;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            max-width: 680px;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 3rem;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+        .stats-item {
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+        .stats-item .number {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        .stats-item .label {
+            font-size: 0.95rem;
+            color: var(--color-body);
+        }
+
+        /* ----- Education ----- */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--color-border);
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .edu-card:hover {
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07);
+            transform: translateY(-4px);
+        }
+
+        .edu-card .school {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        .edu-card .detail {
+            font-size: 0.95rem;
+            margin: 0.3rem 0 0.2rem;
+        }
+        .edu-card .badge {
+            display: inline-block;
+            background: var(--color-gold);
+            color: var(--color-white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            margin-right: 0.3rem;
+        }
+        .edu-card .badge-gold {
+            background: var(--color-gold);
+            color: #fff;
+        }
+        .edu-card .tag {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            margin-top: 0.6rem;
+        }
+        .edu-card .course-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: 0.6rem;
+        }
+        .edu-card .course-list span {
+            font-size: 0.8rem;
+            background: var(--color-bg);
+            padding: 0.15rem 0.8rem;
+            border-radius: 16px;
+            color: var(--color-body);
+            border: 1px solid var(--color-border);
+        }
+
+        /* ----- Projects ----- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 1.8rem 1.8rem 2rem;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 16px 48px rgba(212, 175, 55, 0.10), 0 4px 20px rgba(15, 23, 42, 0.05);
+            border-color: var(--color-gold-light);
+        }
+
+        .project-card h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.4rem;
+        }
+        .project-card .project-meta {
+            font-size: 0.8rem;
+            color: var(--color-body);
+            margin-bottom: 0.6rem;
+        }
+        .project-card .project-desc {
+            font-size: 0.95rem;
+            flex: 1;
+            margin-bottom: 1.2rem;
+        }
+        .project-card .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .project-card .tags span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            background: var(--color-bg);
+            color: var(--color-primary);
+            padding: 0.2rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid var(--color-border);
+        }
+        .project-card .btn-small {
+            align-self: flex-start;
+            padding: 0.4rem 1.4rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 30px;
+            border: 1px solid var(--color-gold);
+            background: transparent;
+            color: var(--color-gold);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-body);
+        }
+        .project-card .btn-small:hover {
+            background: var(--color-gold);
+            color: var(--color-white);
+            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+        }
+
+        /* ----- Skills ----- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem 2.5rem;
+            max-width: 780px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .skill-item .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+        .skill-item .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .skill-item .skill-bar .fill {
+            height: 100%;
+            background: var(--color-gold);
+            border-radius: 8px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        /* ----- Extracurriculars ----- */
+        .extra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .extra-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid var(--color-border);
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+        .extra-card:hover {
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+            transform: translateY(-3px);
+        }
+        .extra-card h3 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        .extra-card ul {
+            padding-left: 0;
+        }
+        .extra-card ul li {
+            font-size: 0.92rem;
+            padding-left: 1.2rem;
+            position: relative;
+            margin-bottom: 0.3rem;
+        }
+        .extra-card ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--color-gold);
+            font-weight: 300;
+        }
+
+        /* ----- Contact Footer ----- */
+        footer {
+            background: var(--color-primary);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0 2rem;
+            margin-top: 1rem;
+        }
+        footer .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.2rem;
+        }
+        footer .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        footer .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.2s ease;
+            font-size: 0.95rem;
+        }
+        footer .footer-links a:hover {
+            color: var(--color-gold);
+        }
+        footer .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 0.3rem;
+        }
+        .btn-back {
+            background: var(--color-gold);
+            color: var(--color-white);
+            border: none;
+            padding: 0.5rem 1.6rem;
+            border-radius: 40px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-back:hover {
+            background: #b8942e;
+            transform: translateY(-2px);
+        }
+
+        /* ----- Intersection Observer fade-up ----- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ----- Responsive ----- */
+        @media (max-width: 820px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+            }
+            .about-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .stats {
+                justify-content: center;
+            }
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 1.6rem 0;
+                border-bottom: 1px solid var(--color-border);
+                display: none;
+                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: clamp(2rem, 7vw, 3.2rem);
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .extra-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats {
+                gap: 1rem 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 16px;
+            }
+            .about-avatar {
+                width: 140px;
+                height: 140px;
+                font-size: 2.4rem;
+            }
+            .hero-content .tagline {
+                font-size: 0.95rem;
+            }
+            .btn {
+                padding: 0.7rem 1.8rem;
+                font-size: 0.85rem;
+            }
+            .edu-card {
+                padding: 1.4rem;
+            }
+            .project-card {
+                padding: 1.4rem;
+            }
+            .extra-card {
+                padding: 1.2rem;
+            }
+        }
+
+        /* Gold star inline */
+        .star-gold {
+            color: var(--color-gold);
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <!-- Font Awesome (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- ===== HEADER / NAVIGATION ===== -->
+    <header role="banner">
+        <div class="container nav-inner">
+            <div class="nav-logo">Shuyuan<span>.</span></div>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#extracurriculars">Extracurriculars</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="hero">
+            <div class="container hero-content">
+                <p class="greeting">Welcome —</p>
+                <h1>Shuyuan Yang</h1>
+                <p class="tagline">Aspiring PPE Scholar &bull; Critical Thinker &amp; Interdisciplinary Researcher</p>
+                <a href="#projects" class="btn">View My Work &nbsp;<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT ===== -->
+        <section id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-title fade-up">
+                    <span class="section-label">About</span>
+                    <h2 id="about-title">A Curious Mind</h2>
+                    <span class="accent-line"></span>
+                </div>
+
+                <div class="about-grid fade-up">
+                    <div class="about-avatar" aria-label="Shuyuan Yang placeholder avatar">SY</div>
+                    <div class="about-text">
+                        <p>
+                            I'm Shuyuan, an intellectually curious student with a deep fascination for the intersection
+                            of philosophy, politics, and economics. I believe the world's most complex problems—from
+                            inequality to governance—can only be solved by bridging these disciplines. Outside of
+                            academics, I'm a competitive swimmer, a chemistry lab enthusiast, and a philosophy club
+                            debater. I'm driven by questions, not just answers, and I hope to use my university years
+                            to turn curiosity into impact.
+                        </p>
+                        <div class="stats">
+                            <div class="stats-item">
+                                <span class="number">9</span>
+                                <span class="label">IGCSE Subjects</span>
+                            </div>
+                            <div class="stats-item">
+                                <span class="number"><i class="fas fa-star star-gold" aria-hidden="true"></i> Gold</span>
+                                <span class="label">in SMC</span>
+                            </div>
+                            <div class="stats-item">
+                                <span class="number">3</span>
+                                <span class="label">Extracurriculars</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EDUCATION ===== -->
+        <section id="education" aria-labelledby="edu-title" style="background: var(--color-white);">
+            <div class="container">
+                <div class="section-title fade-up">
+                    <span class="section-label">Education</span>
+                    <h2 id="edu-title">Academic Foundation</h2>
+                    <span class="accent-line"></span>
+                </div>
+
+                <div class="edu-grid">
+                    <!-- Card 1 -->
+                    <div class="edu-card fade-up">
+                        <div class="school">[Your School Name]</div>
+                        <div class="detail" style="font-weight:500; margin-top:0.2rem;">
+                            <span class="badge badge-gold">5A*</span>
+                            <span class="badge badge-gold">2A</span>
+                            in IGCSE
+                        </div>
+                        <div style="margin:0.5rem 0 0.2rem;">
+                            <span class="tag">PPE (Intended Major)</span>
+                        </div>
+                        <div class="course-list">
+                            <span>Economics</span>
+                            <span>Government &amp; Politics</span>
+                            <span>Mathematics</span>
+                            <span>Philosophy</span>
+                            <span>Chemistry</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Awards -->
+                    <div class="edu-card fade-up">
+                        <div class="school">Awards &amp; Recognition</div>
+                        <div style="margin-top:0.6rem;">
+                            <span class="badge badge-gold"><i class="fas fa-medal" aria-hidden="true"></i> Gold</span>
+                            <span style="font-weight:500;">Senior Mathematical Challenge (SMC)</span>
+                        </div>
+                        <div style="margin-top:0.8rem; font-size:0.95rem; color:var(--color-body);">
+                            <i class="fas fa-star star-gold" aria-hidden="true"></i> Certificate of Distinction
+                        </div>
+                        <div style="margin-top:0.4rem; font-size:0.95rem; color:var(--color-body);">
+                            <i class="fas fa-star star-gold" aria-hidden="true"></i> Top 10% nationally
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section id="projects" aria-labelledby="projects-title">
+            <div class="container">
+                <div class="section-title fade-up">
+                    <span class="section-label">Projects</span>
+                    <h2 id="projects-title">Research &amp; Writing</h2>
+                    <span class="accent-line"></span>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card fade-up">
+                        <h3>[EDIT: Inequality &amp; Utilitarianism – A PPE Paper]</h3>
+                        <div class="project-meta">Research Paper &bull; 2025</div>
+                        <p class="project-desc">
+                            Explored redistributive justice through Rawlsian and Benthamite lenses,
+                            comparing principles of fairness and utility in modern welfare policy.
+                        </p>
+                        <div class="tags">
+                            <span>Ethics</span>
+                            <span>Economics</span>
+                            <span>Political Theory</span>
+                        </div>
+                        <button class="btn-small" onclick="alert('Case study coming soon.')">Case Study</button>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card fade-up">
+                        <h3>[EDIT: Catalysis &amp; Climate Policy]</h3>
+                        <div class="project-meta">Interdisciplinary Brief &bull; 2024</div>
+                        <p class="project-desc">
+                            Investigated the chemistry of carbon capture technologies and wrote a
+                            policy brief on their economic viability for developing nations.
+                        </p>
+                        <div class="tags">
+                            <span>Chemistry</span>
+                            <span>Environmental Policy</span>
+                            <span>Economics</span>
+                        </div>
+                        <button class="btn-small" onclick="alert('Case study coming soon.')">Case Study</button>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card fade-up">
+                        <h3>[EDIT: AI Ethics – A Philosophical Debate]</h3>
+                        <div class="project-meta">Symposium Presentation &bull; 2024</div>
+                        <p class="project-desc">
+                            Researched moral agency in artificial intelligence and presented findings
+                            at my philosophy club, sparking a cross-disciplinary dialogue on machine ethics.
+                        </p>
+                        <div class="tags">
+                            <span>Philosophy</span>
+                            <span>AI Ethics</span>
+                            <span>Public Speaking</span>
+                        </div>
+                        <button class="btn-small" onclick="alert('Case study coming soon.')">Case Study</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SKILLS ===== -->
+        <section id="skills" aria-labelledby="skills-title" style="background: var(--color-white);">
+            <div class="container">
+                <div class="section-title fade-up">
+                    <span class="section-label">Skills</span>
+                    <h2 id="skills-title">Competencies</h2>
+                    <span class="accent-line"></span>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Analytical &amp; Critical Thinking</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="90"></div></div>
+                    </div>
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Debate &amp; Public Speaking</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Scientific Method &amp; Lab Skills</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="80"></div></div>
+                    </div>
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Data Interpretation &amp; Statistics</span><span>75%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="75"></div></div>
+                    </div>
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Academic Research &amp; Synthesis</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="85"></div></div>
+                    </div>
+                    <div class="skill-item fade-up">
+                        <div class="skill-label"><span>Team Collaboration &amp; Leadership</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="fill" data-width="80"></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXTRACURRICULARS ===== -->
+        <section id="extracurriculars" aria-labelledby="extra-title">
+            <div class="container">
+                <div class="section-title fade-up">
+                    <span class="section-label">Extracurriculars</span>
+                    <h2 id="extra-title">Beyond the Classroom</h2>
+                    <span class="accent-line"></span>
+                </div>
+
+                <div class="extra-grid">
+                    <div class="extra-card fade-up">
+                        <h3>Philosophy Club</h3>
+                        <ul>
+                            <li>Active debater; organized 2 inter-school ethics symposiums</li>
+                            <li>Explored moral philosophy and political theory weekly</li>
+                        </ul>
+                    </div>
+                    <div class="extra-card fade-up">
+                        <h3>Swimming Club</h3>
+                        <ul>
+                            <li>Competitive team member; 3x regional medalist</li>
+                            <li>Developed discipline and time-management through 5am training sessions</li>
+                        </ul>
+                    </div>
+                    <div class="extra-card fade-up">
+                        <h3>Chemistry Experiment Club</h3>
+                        <ul>
+                            <li>Co-led practical lab sessions; designed 4 original experiments on reaction kinetics</li>
+                            <li>Linked chemical principles to environmental economics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER / CONTACT ===== -->
+    <footer id="contact" role="contentinfo">
+        <div class="container footer-inner">
+            <div style="font-family:var(--font-heading); font-size:1.6rem; color:var(--color-white); letter-spacing:-0.01em;">
+                Shuyuan Yang
+            </div>
+            <div class="footer-links">
+                <a href="mailto:shuyuan.yang@yourdomain.com" aria-label="Email Shuyuan">
+                    <i class="fas fa-envelope" aria-hidden="true"></i> shuyuan.yang@yourdomain.com
+                </a>
+                <a href="#" aria-label="LinkedIn profile">
+                    <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+                </a>
+            </div>
+            <button class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'});" aria-label="Back to top">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i> Back to Top
+            </button>
+            <div class="footer-copy">
+                &copy; 2026 Shuyuan Yang &bull; Built with curiosity
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        console.log("Shuyuan's Portfolio loaded successfully.");
+
+        (function() {
+            'use strict';
+
+            // ----- Mobile nav toggle -----
+            const toggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            if (toggle && navLinks) {
+                toggle.addEventListener('click', function() {
+                    const expanded = this.getAttribute('aria-expanded') === 'true' ? false : true;
+                    this.setAttribute('aria-expanded', expanded);
+                    this.classList.toggle('active');
+                    navLinks.classList.toggle('open');
+                });
+
+                // Close nav on link click (mobile)
+                navLinks.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.classList.remove('active');
+                        navLinks.classList.remove('open');
+                    });
+                });
+            }
+
+            // ----- Sticky header shadow on scroll -----
+            const header = document.querySelector('header');
+            let lastScroll = 0;
+            window.addEventListener('scroll', function() {
+                const y = window.scrollY;
+                if (y > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                lastScroll = y;
+            });
+
+            // ----- Intersection Observer: fade-up animation -----
+            const fadeElements = document.querySelectorAll('.fade-up');
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            fadeElements.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // ----- Skill bars: animate width when visible -----
+            const skillFills = document.querySelectorAll('.skill-bar .fill');
+            const skillObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const fill = entry.target;
+                        const w = fill.getAttribute('data-width');
+                        if (w) {
+                            fill.style.width = w + '%';
+                        }
+                        // unobserve after animation
+                        skillObserver.unobserve(fill);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            skillFills.forEach(function(fill) {
+                // start at 0%
+                fill.style.width = '0%';
+                skillObserver.observe(fill);
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
